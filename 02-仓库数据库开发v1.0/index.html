@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>枫榕文化物品管理系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #a0a0b0;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: #e94560;
+        }
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin: 4px 6px;
+        }
+        .status.success {
+            background: rgba(76,175,80,0.3);
+            border: 1px solid rgba(76,175,80,0.5);
+        }
+        .status.pending {
+            background: rgba(255,152,0,0.3);
+            border: 1px solid rgba(255,152,0,0.5);
+        }
+        pre {
+            background: rgba(0,0,0,0.3);
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 12px 0;
+        }
+        code {
+            font-family: 'Courier New', Consolas, monospace;
+        }
+        .btn {
+            display: inline-block;
+            background: #e94560;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 8px 8px 0 0;
+            font-weight: 500;
+        }
+        .btn:hover {
+            background: #c93550;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+        }
+        .feature-icon {
+            width: 24px;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏢 传媒公司物品管理系统</h1>
+        <p class="subtitle">轻量化物品管理与展示平台</p>
+
+        <div class="card">
+            <h2>📋 开发进度</h2>
+            <div class="feature">
+                <span class="feature-icon">✅</span>
+                <span><strong>第一期：</strong>用户认证 + 空间管理 + 物品管理</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">⏳</span>
+                <span><strong>第二期：</strong>旧物活动 + 空间方案</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">⏳</span>
+                <span><strong>第三期：</strong>日历运维 + 操作日志</span>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h2>🚀 快速启动</h2>
+                <h4 style="margin: 16px 0 8px 0;">1. 初始化数据库</h4>
+                <pre><code>mysql -u root -p &lt; database/init.sql</code></pre>
+                
+                <h4 style="margin: 16px 0 8px 0;">2. 配置后端</h4>
+                <pre><code>cd backend
+cp .env.example .env
+# 编辑 .env 文件
+npm install
+npm run dev</code></pre>
+                
+                <h4 style="margin: 16px 0 8px 0;">3. 配置前端</h4>
+                <pre><code>cd frontend
+npm install
+npm run dev</code></pre>
+            </div>
+
+            <div class="card">
+                <h2>👤 测试账号</h2>
+                <div class="feature">
+                    <span class="feature-icon">👑</span>
+                    <div><strong>超级管理员</strong><br><code>admin / Admin@123</code></div>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">✏️</span>
+                    <div><strong>内容编辑员</strong><br><code>editor / Admin@123</code></div>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">👤</span>
+                    <div><strong>内部员工</strong><br><code>staff / Admin@123</code></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📁 项目结构</h2>
+            <pre><code>02-仓库数据库开发v1.0/
+├── database/       # 数据库初始化脚本
+│   └── init.sql
+├── backend/        # 后端 (Node.js + Express)
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   └── app.js
+│   ├── package.json
+│   └── .env.example
+└── frontend/       # 前端 (Vue3 + Element Plus)
+    ├── src/
+    │   ├── api/
+    │   ├── views/
+    │   └── router/
+    ├── package.json
+    └── vite.config.js</code></pre>
+        </div>
+
+        <div class="card">
+            <h2>🔧 技术栈</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px;">
+                <span class="status success">Node.js</span>
+                <span class="status success">Express</span>
+                <span class="status success">MySQL</span>
+                <span class="status success">Sequelize</span>
+                <span class="status success">JWT</span>
+                <span class="status success">Vue 3</span>
+                <span class="status success">Vite</span>
+                <span class="status success">Element Plus</span>
+                <span class="status success">Pinia</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

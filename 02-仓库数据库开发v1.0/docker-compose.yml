@@ -1,0 +1,61 @@
+services:
+  # MySQL 数据库服务
+  fr-mysql:
+    image: mysql:8.0
+    container_name: fr-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_123
+      MYSQL_DATABASE: media_wms
+      MYSQL_USER: fr_user
+      MYSQL_PASSWORD: fr_password_123
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - fr-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+    networks:
+      - fr-network
+
+  # 后端服务
+  fr-backend:
+    build: ./backend
+    container_name: fr-backend
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=fr-mysql
+      - DB_PORT=3306
+      - DB_USER=fr_user
+      - DB_PASSWORD=fr_password_123
+      - DB_NAME=media_wms
+      - JWT_SECRET=fr_culture_secret_key_2024
+    depends_on:
+      fr-mysql:
+        condition: service_healthy
+    networks:
+      - fr-network
+
+  # 前端服务
+  fr-frontend:
+    build: ./frontend
+    container_name: fr-frontend
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - fr-backend
+    networks:
+      - fr-network
+
+networks:
+  fr-network:
+    name: fr-culture-network
+    driver: bridge
+
+volumes:
+  fr-mysql-data:

@@ -1,0 +1,27 @@
+const { success, error } = require('../../utils/response');
+const { SysLog } = require('../../models');
+
+const getLogs = async (req, res) => {
+  try {
+    const { page = 1, pageSize = 10, module, action, username } = req.query;
+    const offset = (page - 1) * pageSize;
+    const where = {};
+    if (module) where.module = module;
+    if (action) where.action = action;
+    if (username) where.username = username;
+
+    const { count, rows } = await SysLog.findAndCountAll({
+      where,
+      limit: parseInt(pageSize),
+      offset: offset,
+      order: [['create_time', 'DESC']]
+    });
+
+    return res.json(success({ list: rows, total: count, page: parseInt(page), pageSize: parseInt(pageSize) }, '获取成功'));
+  } catch (err) {
+    console.error('Get logs error:', err);
+    return res.status(500).json(error('获取日志列表失败', 500));
+  }
+};
+
+module.exports = { getLogs };
